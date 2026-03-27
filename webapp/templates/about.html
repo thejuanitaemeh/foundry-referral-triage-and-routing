@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}About — NHS Referral Triage{% endblock %}
+
+{% block content %}
+<div class="nhsuk-grid-row">
+  <div class="nhsuk-grid-column-two-thirds">
+
+    <h1 class="nhsuk-heading-xl">About this service</h1>
+
+    <p class="nhsuk-body-l">
+      This is a demonstration of an AI-powered referral triage and routing
+      system built on Microsoft Azure AI Foundry.
+    </p>
+
+    <h2 class="nhsuk-heading-l">What it does</h2>
+    <p>
+      When a GP writes a referral letter for a patient, this service
+      automatically:
+    </p>
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      <li>extracts patient demographics (name, DOB, NHS number)</li>
+      <li>identifies presenting complaints and clinical findings</li>
+      <li>reviews relevant medical history and current medications</li>
+      <li>classifies the referral urgency (Routine, Urgent, or 2-Week Wait)</li>
+      <li>routes the referral to the appropriate NHS specialty</li>
+      <li>generates a structured triage summary with recommended actions</li>
+    </ul>
+
+    <h2 class="nhsuk-heading-l">How it works</h2>
+
+    <div class="nhsuk-care-card nhsuk-care-card--non-urgent">
+      <div class="nhsuk-care-card__heading-container">
+        <h3 class="nhsuk-care-card__heading">
+          <span role="text">
+            <span class="nhsuk-u-visually-hidden">Non-urgent advice: </span>
+            Multi-Agent Architecture
+          </span>
+        </h3>
+        <span class="nhsuk-care-card__arrow" aria-hidden="true"></span>
+      </div>
+      <div class="nhsuk-care-card__content">
+        <p>The system uses two AI agents working in sequence:</p>
+        <ol class="nhsuk-list nhsuk-list--number">
+          <li><strong>Triage Agent</strong> — analyses the referral text using
+              clinical guidelines (NICE, NHS e-Referral categories) to extract
+              structured data and classify urgency.</li>
+          <li><strong>Routing Agent</strong> — takes the triage output and
+              determines the correct specialty pathway, sub-specialty clinic,
+              and generates the final triage summary.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h2 class="nhsuk-heading-l">Technology</h2>
+    <ul class="nhsuk-list nhsuk-list--bullet">
+      <li>Microsoft Azure AI Foundry (hosted agent)</li>
+      <li>Microsoft Agent Framework (multi-agent workflow)</li>
+      <li>GPT-4o (language model)</li>
+      <li>NHS.UK Frontend (design system)</li>
+    </ul>
+
+    <div class="nhsuk-warning-callout">
+      <h3 class="nhsuk-warning-callout__label">
+        <span class="nhsuk-u-visually-hidden">Important: </span>
+        Demonstration only
+      </h3>
+      <p>
+        This is a technology demonstration and is <strong>not</strong> intended
+        for clinical use. All patient data shown in samples is fictional.
+        Clinical decisions should always be made by qualified healthcare
+        professionals.
+      </p>
+    </div>
+
+    <p>
+      <a class="nhsuk-button nhsuk-u-margin-top-4" href="/">
+        Try the triage service
+      </a>
+    </p>
+
+  </div>
+</div>
+{% endblock %}

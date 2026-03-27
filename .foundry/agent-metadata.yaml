@@ -1,0 +1,17 @@
+defaultEnvironment: dev
+environments:
+  dev:
+    projectEndpoint: "https://ai-account-qrckqz4elwowi.services.ai.azure.com/api/projects/ai-project-nhs-referral-triage"
+    agentName: nhs-referral-triage-routing
+    azureContainerRegistry: "crqrckqz4elwowi.azurecr.io"
+    testCases:
+      - name: P0-core-triage
+        description: "Core triage classification accuracy across Routine, Urgent, and 2WW referrals"
+        priority: P0
+        dataset: datasets/core-triage-tests.jsonl
+        evaluators:
+          - task_adherence
+          - intent_resolution
+        thresholds:
+          task_adherence: 4.0
+          intent_resolution: 4.0

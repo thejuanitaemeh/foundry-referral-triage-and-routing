@@ -1,0 +1,31 @@
+name: nhs-referral-triage-routing
+description: >
+  AI-powered NHS Referral Triage & Routing Agent. A multi-agent workflow that
+  takes GP referral letters (text or PDF), extracts clinical information,
+  classifies urgency (Routine / Urgent / 2-Week Wait), and routes to the
+  correct specialty with a triage summary. Built with Microsoft Agent Framework
+  using graph-based orchestration (Triage Agent → Routing Agent).
+metadata:
+  authors:
+    - NHS Hackathon Team
+  tags:
+    - NHS
+    - Healthcare
+    - Triage
+    - Referral Routing
+    - Multi-Agent Workflow
+    - Microsoft Agent Framework
+template:
+  name: nhs-referral-triage-routing
+  kind: hosted
+  protocols:
+    - protocol: responses
+  environment_variables:
+    - name: FOUNDRY_PROJECT_ENDPOINT
+      value: ${FOUNDRY_PROJECT_ENDPOINT}
+    - name: FOUNDRY_MODEL_DEPLOYMENT_NAME
+      value: "{{chat}}"
+resources:
+  - kind: model
+    id: gpt-4o
+    name: chat
